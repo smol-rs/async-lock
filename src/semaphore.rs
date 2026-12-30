@@ -12,6 +12,10 @@ use event_listener::{Event, EventListener};
 use event_listener_strategy::{easy_wrapper, EventListenerFuture, Strategy};
 
 /// A counter for limiting the number of concurrent operations.
+///
+/// This semaphore does not guarantee fairness or FIFO acquisition order.
+/// A released permit may be acquired by another caller before a waiting
+/// caller resumes.
 #[derive(Debug)]
 pub struct Semaphore {
     count: AtomicUsize,
